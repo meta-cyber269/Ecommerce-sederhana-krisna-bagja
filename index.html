@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaToko — Belanja Lokal, Kualitas Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Variables ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #F5F0E8;
+      --sand:    #E8DFD0;
+      --bark:    #8B6E52;
+      --earth:   #5C3D2E;
+      --forest:  #2D4A3E;
+      --gold:    #C8953A;
+      --white:   #FDFAF5;
+      --dark:    #1A1208;
+      --radius:  14px;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'DM Sans', sans-serif;
+      --shadow-soft:  0 4px 24px rgba(92,61,46,0.10);
+      --shadow-card:  0 8px 40px rgba(92,61,46,0.13);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── Utility ──────────────────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── HEADER ──────────────────────────────────────────────── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--earth);
+    }
+
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: var(--earth);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text span { color: var(--gold); }
+
+    nav { display: flex; gap: 4px; }
+
+    nav a {
+      text-decoration: none;
+      color: var(--bark);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover { background: var(--sand); color: var(--earth); }
+    nav a.active { color: var(--earth); font-weight: 600; }
+
+    .cart-btn {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--earth);
+      color: var(--white);
+      border: none; border-radius: 10px;
+      padding: 10px 18px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      position: relative;
+    }
+
+    .cart-btn:hover { background: var(--dark); transform: translateY(-1px); }
+
+    .cart-badge {
+      background: var(--gold);
+      color: var(--dark);
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+    }
+
+    /* ── HERO ─────────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+      background: var(--earth);
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 65% 50%, #7A5038 0%, transparent 70%),
+        radial-gradient(ellipse 60% 80% at 20% 80%, #3D2417 0%, transparent 60%),
+        var(--earth);
+    }
+
+    /* Decorative geometric shapes */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      right: -80px; top: -80px;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      border: 2px solid rgba(200,149,58,0.15);
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      right: 60px; top: 60px;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      border: 2px solid rgba(200,149,58,0.10);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 620px;
+      padding: 80px 24px 80px calc((100vw - 1200px) / 2 + 24px);
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(200,149,58,0.2);
+      color: var(--gold);
+      border: 1px solid rgba(200,149,58,0.35);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge::before { content: '✦'; font-size: 0.7rem; }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(253,250,245,0.72);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold);
+      color: var(--dark);
+      text-decoration: none;
+      padding: 15px 32px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(200,149,58,0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(200,149,58,0.5);
+    }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent;
+      color: var(--white);
+      text-decoration: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1.5px solid rgba(253,250,245,0.35);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(253,250,245,0.08);
+      border-color: rgba(253,250,245,0.6);
+    }
+
+    /* Hero image side */
+    .hero-visual {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 46%;
+      overflow: hidden;
+    }
+
+    .hero-img-wrap {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .hero-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.55;
+    }
+
+    /* gradient overlay on image side */
+    .hero-img-wrap::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to right, var(--earth) 0%, transparent 40%);
+    }
+
+    /* Stats row */
+    .hero-stats {
+      display: flex; gap: 36px;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(253,250,245,0.12);
+    }
+
+    .stat-item { }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: rgba(253,250,245,0.5);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    /* ── CATEGORY STRIP ───────────────────────────────────────── */
+    #kategori {
+      background: var(--white);
+      padding: 56px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--bark);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 900;
+      color: var(--earth);
+      line-height: 1.2;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .cat-card {
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      border: 1.5px solid transparent;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .cat-card:hover {
+      border-color: var(--bark);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cat-icon {
+      font-size: 2.4rem;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .cat-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--earth);
+      margin-bottom: 4px;
+    }
+
+    .cat-count {
+      font-size: 0.78rem;
+      color: var(--bark);
+    }
+
+    /* ── PRODUCTS ─────────────────────────────────────────────── */
+    #produk {
+      padding: 80px 0;
+      background: var(--cream);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 14px; left: 14px;
+      background: var(--forest);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      z-index: 1;
+    }
+
+    .product-badge.sale { background: var(--gold); color: var(--dark); }
+
+    .product-img-wrap {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: var(--sand);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .product-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .product-info { padding: 18px; }
+
+    .product-category {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--bark);
+      margin-bottom: 6px;
+    }
+
+    .product-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--earth);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .product-rating {
+      display: flex; align-items: center; gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .stars { color: var(--gold); font-size: 0.82rem; }
+    .rating-count { font-size: 0.78rem; color: var(--bark); }
+
+    .product-price-row {
+      display: flex; align-items: baseline; gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .price-main {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--earth);
+      font-family: var(--font-display);
+    }
+
+    .price-old {
+      font-size: 0.82rem;
+      color: var(--bark);
+      text-decoration: line-through;
+    }
+
+    .btn-cart {
+      width: 100%;
+      background: var(--earth);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+
+    .btn-cart:hover { background: var(--dark); transform: translateY(-1px); }
+    .btn-cart:active { transform: translateY(0); }
+
+    /* toast notification */
+    #toast {
+      position: fixed;
+      bottom: 32px; right: 32px;
+      background: var(--forest);
+      color: var(--white);
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ── PROMO BANNER ─────────────────────────────────────────── */
+    .promo-banner {
+      background: var(--forest);
+      padding: 56px 0;
+      text-align: center;
+    }
+
+    .promo-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .promo-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(200,149,58,0.9);
+      margin-bottom: 14px;
+    }
+
+    .promo-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .promo-desc {
+      color: rgba(253,250,245,0.65);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      color: rgba(253,250,245,0.7);
+      padding: 64px 0 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+    }
+
+    .footer-brand .logo { margin-bottom: 16px; }
+    .footer-brand .logo-icon { background: var(--bark); }
+    .footer-brand .logo-text { color: var(--white); }
+
+    .footer-desc {
+      font-size: 0.88rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+      color: rgba(253,250,245,0.5);
+    }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+      color: rgba(253,250,245,0.6);
+    }
+
+    .contact-icon { font-size: 1rem; width: 20px; }
+
+    .footer-col h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      color: rgba(253,250,245,0.5);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(253,250,245,0.08);
+      padding: 24px 0;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.82rem;
+      color: rgba(253,250,245,0.35);
+    }
+
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    /* ── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-visual { display: none; }
+      .hero-content { padding: 80px 24px; max-width: 100%; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      nav { display: none; }
+      .products-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    /* Animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge  { animation: fadeUp 0.6s ease both; }
+    .hero-title  { animation: fadeUp 0.6s 0.1s ease both; }
+    .hero-desc   { animation: fadeUp 0.6s 0.2s ease both; }
+    .hero-actions{ animation: fadeUp 0.6s 0.3s ease both; }
+    .hero-stats  { animation: fadeUp 0.6s 0.4s ease both; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header id="home">
+  <div class="container header-inner">
+
+    <a href="#home" class="logo" aria-label="NusaToko - Halaman Utama">
+      <div class="logo-icon" role="img" aria-label="ikon toko">🌿</div>
+      <span class="logo-text">Nusa<span>Toko</span></span>
+    </a>
+
+    <nav aria-label="Navigasi utama">
+      <a href="#home"   class="active">Home</a>
+      <a href="#produk">Produk</a>
+      <a href="#kategori">Kategori</a>
+      <a href="#keranjang">Keranjang</a>
+    </nav>
+
+    <button class="cart-btn" id="keranjang" onclick="alert('Keranjang belanja Anda masih kosong.')" aria-label="Lihat keranjang belanja">
+      🛒 Keranjang <span class="cart-badge" id="cartCount">0</span>
+    </button>
+
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<main>
+  <section id="hero" aria-labelledby="hero-heading">
+
+    <div class="hero-bg" aria-hidden="true"></div>
+
+    <!-- Image side -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=900&auto=format&fit=crop"
+          alt="Suasana toko online modern dengan berbagai produk pilihan"
+        />
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="hero-content">
+      <p class="hero-badge">✦ Produk Lokal Terbaik</p>
+
+      <h1 class="hero-title" id="hero-heading">
+        Selamat Datang di<br />
+        <em>Toko Online</em><br />
+        NusaToko
+      </h1>
+
+      <p class="hero-desc">
+        Temukan ribuan produk pilihan dari seluruh Nusantara. Kualitas terjamin, harga bersaing, pengiriman cepat ke seluruh Indonesia.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#produk" class="btn-primary">
+          🛍️ Belanja Sekarang
+        </a>
+        <a href="#kategori" class="btn-outline">
+          Lihat Kategori →
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">4.8K+</div>
+          <div class="stat-label">Produk</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">12K+</div>
+          <div class="stat-label">Pelanggan</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">99%</div>
+          <div class="stat-label">Puas</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       KATEGORI
+  ════════════════════════════════════════ -->
+  <section id="kategori" aria-labelledby="kategori-heading">
+    <div class="container">
+
+      <div class="section-header">
+        <p class="section-label">Jelajahi Koleksi</p>
+        <h2 class="section-title" id="kategori-heading">Belanja per Kategori</h2>
+      </div>
+
+      <div class="categories-grid">
+
+        <a href="#produk" class="cat-card" aria-label="Kategori Elektronik">
+          <span class="cat-icon" aria-hidden="true">💻</span>
+          <div class="cat-name">Elektronik</div>
+          <div class="cat-count">320+ Produk</div>
+        </a>
+
+        <a href="#produk" class="cat-card" aria-label="Kategori Fashion">
+          <span class="cat-icon" aria-hidden="true">👗</span>
+          <div class="cat-name">Fashion</div>
+          <div class="cat-count">1.2K+ Produk</div>
+        </a>
+
+        <a href="#produk" class="cat-card" aria-label="Kategori Rumah & Dapur">
+          <span class="cat-icon" aria-hidden="true">🏠</span>
+          <div class="cat-name">Rumah & Dapur</div>
+          <div class="cat-count">580+ Produk</div>
+        </a>
+
+        <a href="#produk" class="cat-card" aria-label="Kategori Kuliner Lokal">
+          <span class="cat-icon" aria-hidden="true">🍃</span>
+          <div class="cat-name">Kuliner Lokal</div>
+          <div class="cat-count">240+ Produk</div>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       PRODUK UNGGULAN
+  ════════════════════════════════════════ -->
+  <section id="produk" aria-labelledby="produk-heading">
+    <div class="container">
+
+      <div class="section-header">
+        <p class="section-label">Pilihan Editor</p>
+        <h2 class="section-title" id="produk-heading">Produk Unggulan</h2>
+      </div>
+
+      <div class="products-grid">
+
+        <!-- Produk 1 -->
+        <article class="product-card">
+          <span class="product-badge">Terlaris</span>
+          <div class="product-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&auto=format&fit=crop"
+              alt="Sepatu Lari NusaRun Pro warna hitam dengan sol tebal"
+            />
+          </div>
+          <div class="product-info">
+            <p class="product-category">Fashion · Sepatu</p>
+            <h3 class="product-name">Sepatu Lari NusaRun Pro</h3>
+            <div class="product-rating">
+              <span class="stars" aria-label="Rating 5 bintang">★★★★★</span>
+              <span class="rating-count">(128 ulasan)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-main">Rp 349.000</span>
+              <span class="price-old">Rp 480.000</span>
+            </div>
+            <button class="btn-cart" onclick="addToCart('Sepatu Lari NusaRun Pro')" aria-label="Tambah Sepatu Lari NusaRun Pro ke keranjang">
+              🛒 Tambah ke Keranjang
+            </button>
+          </div>
+        </article>
+
+        <!-- Produk 2 -->
+        <article class="product-card">
+          <span class="product-badge sale">Sale 30%</span>
+          <div class="product-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&auto=format&fit=crop"
+              alt="Set perawatan kulit organik dari bahan alami Indonesia"
+            />
+          </div>
+          <div class="product-info">
+            <p class="product-category">Kecantikan · Skincare</p>
+            <h3 class="product-name">Skincare Set Organik Nusantara</h3>
+            <div class="product-rating">
+              <span class="stars" aria-label="Rating 4 bintang dari 5">★★★★☆</span>
+              <span class="rating-count">(94 ulasan)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-main">Rp 215.000</span>
+              <span class="price-old">Rp 310.000</span>
+            </div>
+            <button class="btn-cart" onclick="addToCart('Skincare Set Organik Nusantara')" aria-label="Tambah Skincare Set Organik Nusantara ke keranjang">
+              🛒 Tambah ke Keranjang
+            </button>
+          </div>
+        </article>
+
+        <!-- Produk 3 -->
+        <article class="product-card">
+          <div class="product-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600&auto=format&fit=crop"
+              alt="Headphone wireless dengan noise cancelling warna putih"
+            />
+          </div>
+          <div class="product-info">
+            <p class="product-category">Elektronik · Audio</p>
+            <h3 class="product-name">Headphone Wireless ProSound X1</h3>
+            <div class="product-rating">
+              <span class="stars" aria-label="Rating 5 bintang">★★★★★</span>
+              <span class="rating-count">(203 ulasan)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-main">Rp 580.000</span>
+            </div>
+            <button class="btn-cart" onclick="addToCart('Headphone Wireless ProSound X1')" aria-label="Tambah Headphone Wireless ProSound X1 ke keranjang">
+              🛒 Tambah ke Keranjang
+            </button>
+          </div>
+        </article>
+
+        <!-- Produk 4 -->
+        <article class="product-card">
+          <span class="product-badge">Baru</span>
+          <div class="product-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1611843467160-25afb8df1074?w=600&auto=format&fit=crop"
+              alt="Tas ransel kulit warna cokelat dengan desain minimalis"
+            />
+          </div>
+          <div class="product-info">
+            <p class="product-category">Fashion · Tas</p>
+            <h3 class="product-name">Ransel Kulit Genuine Minimalis</h3>
+            <div class="product-rating">
+              <span class="stars" aria-label="Rating 4 bintang dari 5">★★★★☆</span>
+              <span class="rating-count">(57 ulasan)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-main">Rp 425.000</span>
+              <span class="price-old">Rp 520.000</span>
+            </div>
+            <button class="btn-cart" onclick="addToCart('Ransel Kulit Genuine Minimalis')" aria-label="Tambah Ransel Kulit Genuine Minimalis ke keranjang">
+              🛒 Tambah ke Keranjang
+            </button>
+          </div>
+        </article>
+
+        <!-- Produk 5 -->
+        <article class="product-card">
+          <div class="product-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=600&auto=format&fit=crop"
+              alt="Minyak esensial aromaterapi dalam botol kaca gelap"
+            />
+          </div>
+          <div class="product-info">
+            <p class="product-category">Kuliner · Kesehatan</p>
+            <h3 class="product-name">Essential Oil Aromaterapi Premium</h3>
+            <div class="product-rating">
+              <span class="stars" aria-label="Rating 5 bintang">★★★★★</span>
+              <span class="rating-count">(76 ulasan)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-main">Rp 125.000</span>
+            </div>
+            <button class="btn-cart" onclick="addToCart('Essential Oil Aromaterapi Premium')" aria-label="Tambah Essential Oil Aromaterapi Premium ke keranjang">
+              🛒 Tambah ke Keranjang
+            </button>
+          </div>
+        </article>
+
+        <!-- Produk 6 -->
+        <article class="product-card">
+          <span class="product-badge sale">Sale 25%</span>
+          <div class="product-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&auto=format&fit=crop"
+              alt="Kursi sofa modern berwarna abu-abu dengan desain kontemporer"
+            />
+          </div>
+          <div class="product-info">
+            <p class="product-category">Rumah · Furnitur</p>
+            <h3 class="product-name">Sofa Minimalis Comfort Series</h3>
+            <div class="product-rating">
+              <span class="stars" aria-label="Rating 4 bintang dari 5">★★★★☆</span>
+              <span class="rating-count">(41 ulasan)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-main">Rp 2.850.000</span>
+              <span class="price-old">Rp 3.800.000</span>
+            </div>
+            <button class="btn-cart" onclick="addToCart('Sofa Minimalis Comfort Series')" aria-label="Tambah Sofa Minimalis Comfort Series ke keranjang">
+              🛒 Tambah ke Keranjang
+            </button>
+          </div>
+        </article>
+
+        <!-- Produk 7 -->
+        <article class="product-card">
+          <div class="product-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop"
+              alt="Jam tangan analog premium dengan tali kulit cokelat"
+            />
+          </div>
+          <div class="product-info">
+            <p class="product-category">Elektronik · Aksesori</p>
+            <h3 class="product-name">Jam Tangan Analog Heritage</h3>
+            <div class="product-rating">
+              <span class="stars" aria-label="Rating 5 bintang">★★★★★</span>
+              <span class="rating-count">(189 ulasan)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-main">Rp 780.000</span>
+            </div>
+            <button class="btn-cart" onclick="addToCart('Jam Tangan Analog Heritage')" aria-label="Tambah Jam Tangan Analog Heritage ke keranjang">
+              🛒 Tambah ke Keranjang
+            </button>
+          </div>
+        </article>
+
+        <!-- Produk 8 -->
+        <article class="product-card">
+          <span class="product-badge">Terlaris</span>
+          <div class="product-img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?w=600&auto=format&fit=crop"
+              alt="Peralatan dapur set lengkap berwarna hijau sage modern"
+            />
+          </div>
+          <div class="product-info">
+            <p class="product-category">Rumah · Dapur</p>
+            <h3 class="product-name">Peralatan Dapur Set Modern 6-in-1</h3>
+            <div class="product-rating">
+              <span class="stars" aria-label="Rating 4 bintang dari 5">★★★★☆</span>
+              <span class="rating-count">(113 ulasan)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-main">Rp 310.000</span>
+              <span class="price-old">Rp 395.000</span>
+            </div>
+            <button class="btn-cart" onclick="addToCart('Peralatan Dapur Set Modern 6-in-1')" aria-label="Tambah Peralatan Dapur Set Modern 6-in-1 ke keranjang">
+              🛒 Tambah ke Keranjang
+            </button>
+          </div>
+        </article>
+
+      </div><!-- /products-grid -->
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════
+       PROMO BANNER
+  ════════════════════════════════════════ -->
+  <div class="promo-banner" aria-label="Penawaran spesial newsletter">
+    <div class="container">
+      <div class="promo-inner">
+        <p class="promo-eyebrow">✦ Penawaran Eksklusif</p>
+        <h2 class="promo-title">Diskon 15% untuk Pembelian Pertama</h2>
+        <p class="promo-desc">
+          Daftar newsletter kami dan dapatkan kode voucher spesial langsung di email. Penawaran terbatas!
+        </p>
+        <button class="btn-primary" onclick="alert('Terima kasih! Kode voucher NUSA15 telah dikirim ke email Anda.')" aria-label="Klaim diskon 15 persen">
+          🎁 Klaim Diskon Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Brand Column -->
+      <div class="footer-brand">
+        <a href="#home" class="logo" aria-label="NusaToko">
+          <div class="logo-icon" aria-hidden="true">🌿</div>
+          <span class="logo-text">Nusa<span>Toko</span></span>
+        </a>
+        <p class="footer-desc">
+          Platform belanja online terpercaya yang menghadirkan produk lokal berkualitas dari seluruh Nusantara langsung ke pintu rumah Anda.
+        </p>
+
+        <div class="contact-item">
+          <span class="contact-icon" aria-hidden="true">📍</span>
+          <span>Jl. Raya Lembang No. 45, Bandung Barat, Jawa Barat 40391</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon" aria-hidden="true">📞</span>
+          <span>+62 812-3456-7890</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon" aria-hidden="true">✉️</span>
+          <span>halo@nusatoko.id</span>
+        </div>
+      </div>
+
+      <!-- Tautan Column -->
+      <div class="footer-col">
+        <h4>Tautan Cepat</h4>
+        <ul>
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#kategori">Kategori</a></li>
+          <li><a href="#">Tentang Kami</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <!-- Layanan Column -->
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <ul>
+          <li><a href="#">Cara Belanja</a></li>
+          <li><a href="#">Metode Pembayaran</a></li>
+          <li><a href="#">Pengiriman</a></li>
+          <li><a href="#">Pengembalian Barang</a></li>
+          <li><a href="#">Pusat Bantuan</a></li>
+        </ul>
+      </div>
+
+      <!-- Ikuti Kami Column -->
+      <div class="footer-col">
+        <h4>Ikuti Kami</h4>
+        <ul>
+          <li><a href="#">📘 Facebook</a></li>
+          <li><a href="#">📸 Instagram</a></li>
+          <li><a href="#">🐦 Twitter/X</a></li>
+          <li><a href="#">▶️ YouTube</a></li>
+          <li><a href="#">💬 TikTok</a></li>
+        </ul>
+      </div>
+
+    </div><!-- /footer-grid -->
+
+    <div class="footer-bottom">
+      <p>© 2026 <strong>NusaToko</strong>. Hak cipta dilindungi undang-undang.</p>
+      <p>
+        <a href="#">Kebijakan Privasi</a> &nbsp;·&nbsp;
+        <a href="#">Syarat & Ketentuan</a>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- Toast Notification -->
+<div id="toast" role="alert" aria-live="polite"></div>
+
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+  let cartCount = 0;
+
+  function addToCart(productName) {
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+
+    const toast = document.getElementById('toast');
+    toast.textContent = `✅ "${productName}" ditambahkan ke keranjang!`;
+    toast.classList.add('show');
+
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const navLinks  = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
